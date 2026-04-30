@@ -1,0 +1,10 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\AccountsAPI",
+    "\\CardsAPI",
+    "\\FinPulseGateway"
+  ],
+  "SelectedNode": "\\AccountsAPI\\Program.cs",
+  "PreviewInSolutionExplorer": false
+}

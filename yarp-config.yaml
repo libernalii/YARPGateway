@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: yarp-configmap
+data:
+  appsetting.json: |
+    {
+      "Logging": {
+        "LogLevel": {
+          "Default": "Information"
+        }
+      },
+      "ReverseProxy": {
+        "Routes": {
+          "accounts-route": {
+            "ClusterId": "accounts-cluster",
+            "Match": {
+              "Path": "/api/accounts/{**catch-all}"
+            }
+          },
+          "cards-route": {
+            "ClusterId": "cards-cluster",
+            "Match": {
+              "Path": "/api/cards/{**catch-all}"
+            }
+          },
+          "reviews-route": {
+            "ClusterId": "reviews-cluster",
+            "Match": {
+              "Path": "/api/reviews/{**catch-all}"
+            },
+            "Transforms": [
+              {
+                "PathRemovePrefix": "/api/reviews"
+              }
+            ]
+          }
+        },
+        "Clusters": {
+          "accounts-cluster": {
+            "Destinations": {
+              "destination1": {
+                "Address": "http://accounts-svc:80"
+              }
+            }
+          },
+          "cards-cluster": {
+            "Destinations": {
+              "destination1": {
+                "Address": "http://cards-svc:80"
+              }
+            }
+          },
+          "reviews-cluster": {
+            "Destinations": {
+              "destination1": {
+                "Address": "http://reviews-svc:80"
+              }
+            }
+          }
+        }
+      }
+    }

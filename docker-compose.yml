@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  accounts-api:
+    build: ./AccountsAPI
+    ports:
+      - "5001:8080"
+
+  cards-api:
+    build: ./CardsAPI
+    ports:
+      - "5002:8080"
+
+  reviews-api:
+    build: ./ReviewsAPI
+    ports:
+      - "5003:8080"
+
+  gateway:
+    build: ./FinPulseGateway
+    ports:
+      - "8000:8080"
+    depends_on:
+      - accounts-api
+      - cards-api
+      - reviews-api
